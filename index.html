@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#f3efe5" name="theme-color"/>
+  <meta content="Memahami Context-Free Language, tata bahasa bebas konteks, pushdown automata, dan contoh penerapannya." name="description"/>
+  <title>
+   Bahasa Formal &mdash; Context-Free Language
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="assets/style.css" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+ </head>
+ <body>
+  <div class="announcement">
+   <span class="announcement-dot">
+   </span>
+   MODUL PEMBELAJARAN &middot; TEORI BAHASA FORMAL &amp; OTOMATA
+  </div>
+  <header class="site-header">
+   <a class="brand" href="index.html">
+    <span class="brand-mark">
+     F
+     <span>
+      .
+     </span>
+    </span>
+    <span>
+     FORM
+     <span class="brand-light">
+      AL
+     </span>
+     <small>
+      LANGUAGE &amp; AUTOMATA
+     </small>
+    </span>
+   </a>
+   <button aria-expanded="false" aria-label="Buka navigasi" class="menu-toggle">
+    <i data-lucide="menu">
+    </i>
+   </button>
+   <nav class="main-nav">
+    <a class="active" href="index.html">
+     01
+     <span>
+      Context-Free Language
+     </span>
+    </a>
+    <a href="penerapan.html">
+     02
+     <span>
+      Penerapan
+     </span>
+    </a>
+    <a class="nav-about" href="#tentang">
+     Tentang materi
+     <i data-lucide="arrow-up-right">
+     </i>
+    </a>
+   </nav>
+  </header>
+  <main>
+   <section class="hero page-wrap">
+    <div class="hero-copy">
+     <div class="eyebrow">
+      <span>
+       01 / 02
+      </span>
+      <span class="eyebrow-line">
+      </span>
+      <span>
+       THE LANGUAGE LAYER
+      </span>
+     </div>
+     <h1>
+      Bahasa yang
+      <br/>
+      <em>
+       punya struktur.
+      </em>
+     </h1>
+     <p class="hero-lead">
+      Bagaimana sebuah aturan sederhana dapat membentuk kalimat, ekspresi matematika, hingga struktur program komputer?
+     </p>
+     <div class="hero-actions">
+      <a class="button button-dark" href="#pengantar">
+       Mulai memahami
+       <i data-lucide="arrow-down-right">
+       </i>
+      </a>
+      <a class="text-link" href="#simulasi">
+       Coba simulasi
+       <i data-lucide="arrow-up-right">
+       </i>
+      </a>
+     </div>
+    </div>
+    <div aria-label="Ilustrasi struktur tata bahasa" class="hero-art">
+     <div class="art-topline">
+      <span>
+       GRAMMAR / 002
+      </span>
+      <span>
+       FIG. 01
+      </span>
+     </div>
+     <div class="grammar-orbit orbit-one">
+     </div>
+     <div class="grammar-orbit orbit-two">
+     </div>
+     <div class="grammar-center">
+      S
+     </div>
+     <div class="grammar-node node-a">
+      A
+     </div>
+     <div class="grammar-node node-b">
+      B
+     </div>
+     <div class="grammar-node node-c">
+      a
+     </div>
+     <div class="grammar-node node-d">
+      b
+     </div>
+     <svg aria-hidden="true" class="grammar-lines" viewBox="0 0 500 410" preserveAspectRatio="none">
+      <path d="M136 120 L250 209 M364 120 L250 209 M136 120 L136 307 M364 120 L364 307">
+      </path>
+      <path class="line-dash" d="M136 120 L250 209 L364 120">
+      </path>
+     </svg>
+     <div class="art-caption">
+      <span>
+       FIGURE A
+      </span>
+      <span>
+       RULES CREATE MEANING
+      </span>
+     </div>
+    </div>
+   </section>
+   <section class="definition-band" id="pengantar">
+    <div class="page-wrap definition-grid">
+     <div class="section-index">
+      01
+      <span>
+       &mdash;
+      </span>
+      PENGANTAR
+     </div>
+     <div>
+      <p class="section-kicker">
+       WHAT IS A CONTEXT-FREE LANGUAGE?
+      </p>
+      <h2>
+       Bahasa yang dibentuk
+       <br/>
+       oleh
+       <em>
+        aturan produksi.
+       </em>
+      </h2>
+     </div>
+     <div class="definition-text">
+      <p>
+       <strong>
+        Context-Free Language (CFL)
+       </strong>
+       adalah bahasa formal yang dapat dihasilkan oleh suatu Context-Free Grammar (CFG). Grammar tersebut memiliki aturan produksi dengan satu simbol nonterminal di sisi kiri.
+      </p>
+      <p>
+       Disebut &ldquo;bebas konteks&rdquo; karena sebuah nonterminal dapat diganti sesuai aturan produksinya tanpa bergantung pada simbol-simbol di sekitarnya.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="content-section page-wrap">
+    <div class="section-heading">
+     <div>
+      <p class="section-kicker">
+       WHY IT MATTERS
+      </p>
+      <h2>
+       Mengapa disebut
+       <br/>
+       <em>
+        bebas konteks?
+       </em>
+      </h2>
+     </div>
+     <p>
+      Nama ini merujuk pada bentuk aturan produksinya, bukan berarti bahasa tersebut tidak memiliki struktur atau makna.
+     </p>
+    </div>
+    <div class="why-layout">
+     <div class="rule-card">
+      <div class="card-label">
+       BENTUK ATURAN CFG
+      </div>
+      <div class="equation">
+       A
+       <span>
+        &rarr;
+       </span>
+       &alpha;
+      </div>
+      <div class="equation-caption">
+       Satu nonterminal di sisi kiri, deretan terminal dan/atau nonterminal di sisi kanan.
+      </div>
+      <div class="rule-divider">
+      </div>
+      <div class="rule-examples">
+       <div>
+        <span class="valid-mark">
+         <i data-lucide="check">
+         </i>
+        </span>
+        <code>
+         S &rarr; aSb
+        </code>
+        <small>
+         Valid &middot; satu nonterminal di kiri
+        </small>
+       </div>
+       <div>
+        <span class="valid-mark">
+         <i data-lucide="check">
+         </i>
+        </span>
+        <code>
+         S &rarr; &epsilon;
+        </code>
+        <small>
+         Valid &middot; menghasilkan string kosong
+        </small>
+       </div>
+      </div>
+     </div>
+     <div class="why-explanation">
+      <div class="numbered-point">
+       <span>
+        01
+       </span>
+       <div>
+        <h3>
+         Aturan berlaku secara lokal
+        </h3>
+        <p>
+         Jika simbol
+         <code>
+          A
+         </code>
+         muncul, aturan untuk
+         <code>
+          A
+         </code>
+         dapat diterapkan tanpa memeriksa simbol di kiri atau kanannya.
+        </p>
+       </div>
+      </div>
+      <div class="numbered-point">
+       <span>
+        02
+       </span>
+       <div>
+        <h3>
+         Struktur tetap bisa kompleks
+        </h3>
+        <p>
+         Aturan yang sederhana dapat disusun berulang untuk membentuk struktur bertingkat, seperti tanda kurung bersarang.
+        </p>
+       </div>
+      </div>
+      <div class="numbered-point">
+       <span>
+        03
+       </span>
+       <div>
+        <h3>
+         Berbeda dari regular language
+        </h3>
+        <p>
+         CFL dapat menggambarkan beberapa pola berpasangan yang tidak dapat dikenali oleh finite automata biasa.
+        </p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="chomsky-section">
+    <div class="page-wrap">
+     <div class="section-heading light-heading">
+      <div>
+       <p class="section-kicker">
+        THE CHOMSKY HIERARCHY
+       </p>
+       <h2>
+        Posisi CFL dalam
+        <br/>
+        <em>
+         hierarki Chomsky.
+        </em>
+       </h2>
+      </div>
+      <p>
+       Empat tingkat tata bahasa formal dikelompokkan berdasarkan batasan aturan produksinya. Semakin ke atas, kemampuan ekspresinya semakin umum.
+      </p>
+     </div>
+     <div class="hierarchy-layout">
+      <div class="hierarchy-stack">
+       <div class="hierarchy-level level-0">
+        <span class="level-number">
+         TYPE 0
+        </span>
+        <div>
+         <strong>
+          Unrestricted Grammar
+         </strong>
+         <small>
+          Mesin Turing
+         </small>
+        </div>
+        <span class="level-tag">
+         Paling umum
+        </span>
+       </div>
+       <div class="hierarchy-level level-1">
+        <span class="level-number">
+         TYPE 1
+        </span>
+        <div>
+         <strong>
+          Context-Sensitive
+         </strong>
+         <small>
+          Linear Bounded Automaton
+         </small>
+        </div>
+       </div>
+       <div class="hierarchy-level level-2 selected">
+        <span class="level-number">
+         TYPE 2
+        </span>
+        <div>
+         <strong>
+          Context-Free
+         </strong>
+         <small>
+          Pushdown Automaton
+         </small>
+        </div>
+        <span class="level-tag">
+         Dibahas di sini
+        </span>
+       </div>
+       <div class="hierarchy-level level-3">
+        <span class="level-number">
+         TYPE 3
+        </span>
+        <div>
+         <strong>
+          Regular Grammar
+         </strong>
+         <small>
+          Finite Automaton
+         </small>
+        </div>
+        <span class="level-tag">
+         Paling terbatas
+        </span>
+       </div>
+       <div class="hierarchy-note">
+        TYPE 3 &sub; TYPE 2 &sub; TYPE 1 &sub; TYPE 0
+       </div>
+      </div>
+      <div class="hierarchy-detail">
+       <div class="detail-icon">
+        <i data-lucide="layers-3">
+        </i>
+       </div>
+       <p class="section-kicker">
+        FOCUS / TYPE 2
+       </p>
+       <h3>
+        Context-Free
+        <br/>
+        Grammar
+       </h3>
+       <p>
+        CFG berada pada Type 2. Setiap produksinya berbentuk
+        <code>
+         A &rarr; &gamma;
+        </code>
+        , dengan
+        <code>
+         A
+        </code>
+        satu nonterminal dan
+        <code>
+         &gamma;
+        </code>
+        string apa pun dari terminal maupun nonterminal.
+       </p>
+       <div class="detail-footer">
+        <span>
+         MODEL KOMPUTASI
+        </span>
+        <strong>
+         Pushdown Automaton (PDA)
+        </strong>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="content-section page-wrap">
+    <div class="section-heading">
+     <div>
+      <p class="section-kicker">
+       HOW IT WORKS
+      </p>
+      <h2>
+       Dari aturan menjadi
+       <br/>
+       <em>
+        sebuah bahasa.
+       </em>
+      </h2>
+     </div>
+     <p>
+      Grammar menentukan bagaimana simbol awal dikembangkan hingga menghasilkan rangkaian terminal yang menjadi anggota bahasa.
+     </p>
+    </div>
+    <div class="process-grid">
+     <article class="process-card">
+      <span class="process-no">
+       01
+      </span>
+      <i data-lucide="book-open">
+      </i>
+      <h3>
+       Tentukan grammar
+      </h3>
+      <p>
+       Definisikan simbol, terminal, nonterminal, aturan produksi, dan simbol awal.
+      </p>
+      <div class="process-code">
+       S &rarr; aSb | &epsilon;
+      </div>
+     </article>
+     <article class="process-card">
+      <span class="process-no">
+       02
+      </span>
+      <i data-lucide="git-branch">
+      </i>
+      <h3>
+       Lakukan derivasi
+      </h3>
+      <p>
+       Ganti nonterminal menggunakan aturan produksi sampai tidak ada nonterminal tersisa.
+      </p>
+      <div class="process-code">
+       S &rArr; aSb &rArr; aabb
+      </div>
+     </article>
+     <article class="process-card">
+      <span class="process-no">
+       03
+      </span>
+      <i data-lucide="scan-search">
+      </i>
+      <h3>
+       Periksa string
+      </h3>
+      <p>
+       String diterima jika dapat diturunkan dari simbol awal berdasarkan grammar.
+      </p>
+      <div class="process-code">
+       aabb &isin; L(G)
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="logic-section">
+    <div class="page-wrap logic-layout">
+     <div>
+      <p class="section-kicker">
+       THE LOGIC MACHINE
+      </p>
+      <h2>
+       Kenali mesinnya:
+       <br/>
+       <em>
+        Pushdown Automaton.
+       </em>
+      </h2>
+      <p class="logic-intro">
+       Pushdown Automaton (PDA) adalah model komputasi seperti finite automaton, tetapi dilengkapi memori tambahan berupa stack (tumpukan). Stack memungkinkan mesin mengingat simbol untuk memeriksa pola bertingkat.
+      </p>
+      <div class="logic-facts">
+       <div>
+        <span>
+         INPUT
+        </span>
+        <strong>
+         Simbol yang dibaca berurutan
+        </strong>
+       </div>
+       <div>
+        <span>
+         STACK
+        </span>
+        <strong>
+         Memori dengan prinsip LIFO
+        </strong>
+       </div>
+       <div>
+        <span>
+         STATE
+        </span>
+        <strong>
+         Kondisi mesin saat memproses input
+        </strong>
+       </div>
+      </div>
+     </div>
+     <div class="pda-visual">
+      <div class="pda-label">
+       SIMPLIFIED PDA MODEL
+      </div>
+      <div class="pda-flow">
+       <div class="pda-state">
+        q₀
+        <small>
+         START
+        </small>
+       </div>
+       <div class="pda-arrow">
+        <span>
+         input: a
+        </span>
+        <i data-lucide="arrow-right">
+        </i>
+       </div>
+       <div class="pda-state state-active">
+        q₁
+        <small>
+         PROCESS
+        </small>
+       </div>
+       <div class="pda-arrow">
+        <span>
+         input: b
+        </span>
+        <i data-lucide="arrow-right">
+        </i>
+       </div>
+       <div class="pda-state">
+        q₂
+        <small>
+         ACCEPT
+        </small>
+       </div>
+      </div>
+      <div class="stack-box">
+       <div class="stack-title">
+        <span>
+         STACK MEMORY
+        </span>
+        <span>
+         LIFO
+        </span>
+       </div>
+       <div class="stack-items">
+        <span>
+         a
+        </span>
+        <span>
+         a
+        </span>
+        <span>
+         Z₀
+        </span>
+       </div>
+       <div class="stack-base">
+       </div>
+       <small>
+        Ilustrasi isi stack, bukan transisi lengkap PDA
+       </small>
+      </div>
+      <div class="pda-note">
+       <i data-lucide="info">
+       </i>
+       <span>
+        Untuk bahasa
+        <code>
+         aⁿbⁿ
+        </code>
+        , mesin dapat menumpuk penanda saat membaca
+        <code>
+         a
+        </code>
+        , lalu mengeluarkannya satu per satu saat membaca
+        <code>
+         b
+        </code>
+        .
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="content-section page-wrap">
+    <div class="section-heading">
+     <div>
+      <p class="section-kicker">
+       EXAMPLES
+      </p>
+      <h2>
+       Contoh bahasa
+       <br/>
+       <em>
+        bebas konteks.
+       </em>
+      </h2>
+     </div>
+     <p>
+      Beberapa pola berikut dapat dijelaskan menggunakan CFG. Perhatikan bagaimana aturan membentuk hubungan antarbagian string.
+     </p>
+    </div>
+    <div class="example-grid">
+     <article class="example-card">
+      <div class="example-top">
+       <span>
+        EXAMPLE 01
+       </span>
+       <span class="example-type">
+        BALANCED SYMBOLS
+       </span>
+      </div>
+      <h3>
+       Kurung seimbang
+      </h3>
+      <p>
+       Setiap kurung buka harus memiliki pasangan kurung tutup dengan urutan yang benar.
+      </p>
+      <div class="example-grammar">
+       S &rarr; (S)S | &epsilon;
+      </div>
+      <div class="string-chips">
+       <span>
+        ()
+       </span>
+       <span>
+        (())
+       </span>
+       <span>
+        ()()
+       </span>
+       <span>
+        (()())
+       </span>
+      </div>
+      <div class="example-verdict">
+       <i data-lucide="check-circle-2">
+       </i>
+       Termasuk CFL
+      </div>
+     </article>
+     <article class="example-card">
+      <div class="example-top">
+       <span>
+        EXAMPLE 02
+       </span>
+       <span class="example-type">
+        MATCHING COUNTS
+       </span>
+      </div>
+      <h3>
+       Jumlah a dan b sama
+      </h3>
+      <p>
+       Bahasa berisi sejumlah huruf
+       <code>
+        a
+       </code>
+       diikuti jumlah huruf
+       <code>
+        b
+       </code>
+       yang sama.
+      </p>
+      <div class="example-grammar">
+       S &rarr; aSb | &epsilon;
+      </div>
+      <div class="string-chips">
+       <span>
+        ab
+       </span>
+       <span>
+        aabb
+       </span>
+       <span>
+        aaabbb
+       </span>
+       <span>
+        aaaabbbb
+       </span>
+      </div>
+      <div class="example-verdict">
+       <i data-lucide="check-circle-2">
+       </i>
+       Termasuk CFL
+      </div>
+     </article>
+     <article class="example-card">
+      <div class="example-top">
+       <span>
+        EXAMPLE 03
+       </span>
+       <span class="example-type">
+        ARITHMETIC
+       </span>
+      </div>
+      <h3>
+       Ekspresi matematika
+      </h3>
+      <p>
+       Grammar dapat mengatur operand, operator, dan tanda kurung dalam ekspresi.
+      </p>
+      <div class="example-grammar">
+       E &rarr; E + T | T
+       <br/>
+       T &rarr; T * F | F
+       <br/>
+       F &rarr; (E) | id
+      </div>
+      <div class="string-chips">
+       <span>
+        id + id
+       </span>
+       <span>
+        id * (id + id)
+       </span>
+      </div>
+      <div class="example-verdict">
+       <i data-lucide="check-circle-2">
+       </i>
+       Termasuk CFL
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="simulator-section" id="simulasi">
+    <div class="page-wrap simulator-layout">
+     <div>
+      <p class="section-kicker">
+       INTERACTIVE LAB / 01
+      </p>
+      <h2>
+       Uji sebuah
+       <br/>
+       <em>
+        string.
+       </em>
+      </h2>
+      <p>
+       Gunakan grammar
+       <code>
+        S &rarr; aSb | &epsilon;
+       </code>
+       . Masukkan string untuk memeriksa apakah jumlah
+       <code>
+        a
+       </code>
+       diikuti jumlah
+       <code>
+        b
+       </code>
+       yang sama.
+      </p>
+      <div class="sim-rule">
+       <span>
+        GRAMMAR
+       </span>
+       <strong>
+        S &rarr; aSb | &epsilon;
+       </strong>
+       <small>
+        Bahasa: { aⁿbⁿ | n &ge; 0 }
+       </small>
+      </div>
+     </div>
+     <div class="sim-panel">
+      <label for="string-input">
+       STRING YANG DIUJI
+      </label>
+      <div class="sim-input-row">
+       <input autocomplete="off" id="string-input" maxlength="24" spellcheck="false" type="text" value="aaabbb"/>
+       <button class="button button-orange" id="check-string">
+        Periksa
+        <i data-lucide="arrow-right">
+        </i>
+       </button>
+      </div>
+      <div class="quick-tests">
+       <span>
+        COBA:
+       </span>
+       <button data-sample="ab">
+        ab
+       </button>
+       <button data-sample="aabb">
+        aabb
+       </button>
+       <button data-sample="aaabbb">
+        aaabbb
+       </button>
+       <button data-sample="aab">
+        aab
+       </button>
+       <button data-sample="abab">
+        abab
+       </button>
+       <button data-sample="">
+        &epsilon;
+       </button>
+      </div>
+      <div aria-live="polite" class="sim-result" id="sim-result">
+       <div class="result-icon">
+        <i data-lucide="check">
+        </i>
+       </div>
+       <div>
+        <strong>
+         String diterima
+        </strong>
+        <p>
+         Jumlah a dan b sama, serta semua a berada sebelum b.
+        </p>
+       </div>
+      </div>
+      <div class="derivation" id="derivation">
+       <span>
+        DERIVASI
+       </span>
+       <code>
+        S &rArr; aSb &rArr; aaSbb &rArr; aaaSbbb &rArr; aaabbb
+       </code>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="closing-section page-wrap" id="tentang">
+    <div>
+     <p class="section-kicker">
+      NEXT CHAPTER
+     </p>
+     <h2>
+      Teori yang bekerja
+      <br/>
+      di dunia nyata.
+     </h2>
+     <p>
+      Bahasa formal dan otomata bukan hanya konsep matematis. Keduanya menjadi fondasi berbagai teknologi komputasi.
+     </p>
+    </div>
+    <a class="next-card" href="penerapan.html">
+     <span>
+      02 / 02
+     </span>
+     <strong>
+      Pemanfaatan teori
+      <br/>
+      bahasa formal &amp; otomata
+     </strong>
+     <span class="next-arrow">
+      <i data-lucide="arrow-up-right">
+      </i>
+     </span>
+    </a>
+   </section>
+  </main>
+  <footer class="site-footer">
+   <a class="brand footer-brand" href="index.html">
+    <span class="brand-mark">
+     F
+     <span>
+      .
+     </span>
+    </span>
+    <span>
+     FORM
+     <span class="brand-light">
+      AL
+     </span>
+     <small>
+      LANGUAGE &amp; AUTOMATA
+     </small>
+    </span>
+   </a>
+   <span>
+    MODUL PEMBELAJARAN &middot; 2026
+   </span>
+   <span>
+    01 &mdash; CONTEXT-FREE LANGUAGE
+   </span>
+  </footer>
+  <script src="assets/app.js">
+  </script>
+ </body>
+</html>
